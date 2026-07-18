@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Library Codex - 30+ Libraries Interactive Showcase</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- ==================== LIBRARY CSS CDNs ==================== -->
+  <!-- Swiper.css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <!-- Flatpickr.css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <!-- Choices.css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+  <!-- Tippy.css -->
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css">
+  <!-- Quill.css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css">
+  <!-- Grid.js.css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridjs/dist/theme/mermaid.min.css">
+  <!-- Intro.js.css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intro.js@7.2.0/introjs.min.css">
+  <!-- AOS.css -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  <!-- Cropper.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+  <!-- Viewer.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.css">
+  <!-- Plyr.css -->
+  <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
+  <!-- Prism.css (Dark theme default) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Canvas for Vanta.js or Particles.js -->
+  <div id="hero-bg-container"></div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-cubes-stacked neon-icon"></i>
+          <span>JS CODEX</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <!-- Sidebar Navigation items will be injected by app.js -->
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      
+      <!-- Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <button id="sidebar-toggle-btn" class="icon-btn">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+          
+          <!-- Search Bar -->
+          <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="library-search" placeholder="라이브러리 검색 (예: Chart, Swiper...)" autocomplete="off">
+            <div id="search-results-dropdown" class="search-results-dropdown"></div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Theme Switcher -->
+          <button id="theme-toggle" class="icon-btn" title="테마 변경">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          
+          <a href="https://github.com" target="_blank" class="icon-btn" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Showcase Container -->
+      <main class="content-container">
+        
+        <!-- Welcome Screen (Default View) -->
+        <section id="welcome-view" class="content-section active">
+          <div class="welcome-hero">
+            <div class="welcome-badge">30+ JavaScript Libraries In One Place</div>
+            <h1 class="welcome-title">다이나믹 JS 라이브러리 <br><span class="gradient-text">코덱스 쇼케이스</span></h1>
+            <p class="welcome-desc">
+              웹 프론트엔드 개발에서 널리 쓰이는 30가지 핵심 JavaScript 라이브러리를 엄선했습니다. 
+              좌측 메뉴에서 라이브러리를 선택하고, 직접 인터랙티브 데모를 제어하며 소스 코드를 확인해 보세요.
+            </p>
+            
+            <div class="welcome-grid">
+              <div class="welcome-card" onclick="window.location.hash='#chartjs'">
+                <i class="fa-solid fa-chart-line text-blue"></i>
+                <h3>데이터 시각화</h3>
+                <p>Chart.js, ApexCharts, Vis.js 등 데이터를 시각적으로 가시화합니다.</p>
+              </div>
+              <div class="welcome-card" onclick="window.location.hash='#swiper'">
+                <i class="fa-solid fa-wand-magic-sparkles text-purple"></i>
+                <h3>UI & 컴포넌트</h3>
+                <p>Swiper, Quill, Flatpickr 등 프리미엄 사용자 경험을 제공합니다.</p>
+              </div>
+              <div class="welcome-card" onclick="window.location.hash='#canvas-confetti'">
+                <i class="fa-solid fa-child-reaching text-pink"></i>
+                <h3>애니메이션</h3>
+                <p>AOS, Anime.js, Particles.js 등 풍부한 인터랙티브 효과를 줍니다.</p>
+              </div>
+            </div>
+            
+            <!-- Quick Tour Button -->
+            <button id="start-tour-btn" class="btn btn-primary welcome-btn">
+              <i class="fa-solid fa-flag"></i> 코덱스 기능 투어 시작하기
+            </button>
+          </div>
+        </section>
+
+        <!-- Library Detail View (Dynamic Content) -->
+        <section id="library-view" class="content-section">
+          <div class="library-detail-grid">
+            
+            <!-- Left Side: Demo & Details -->
+            <div class="detail-left-column">
+              <!-- Live Demo Card -->
+              <div class="card glass-card demo-card" id="demo-card-intro-target">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <span class="category-badge" id="lib-category">Category</span>
+                    <h2 class="card-title" id="lib-title">Library Name</h2>
+                  </div>
+                  <div class="card-actions" id="demo-action-buttons">
+                    <!-- Dynamic Demo Reset or trigger buttons -->
+                  </div>
+                </div>
+                <div class="card-body demo-viewport" id="lib-demo-viewport">
+                  <!-- The active demo will be rendered here -->
+                </div>
+              </div>
+
+              <!-- Information Card -->
+              <div class="card glass-card info-card">
+                <div class="card-header">
+                  <h3 class="card-subtitle"><i class="fa-solid fa-circle-info"></i> 라이브러리 정보</h3>
+                </div>
+                <div class="card-body">
+                  <p id="lib-description" class="lib-description-text">
+                    라이브러리에 대한 상세 설명이 표시됩니다.
+                  </p>
+                  
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="info-label">라이센스</span>
+                      <span class="info-value" id="lib-license">MIT</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">주요 활용처</span>
+                      <span class="info-value" id="lib-usecase">UI / Data / Animation</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">공식 링크</span>
+                      <span class="info-value">
+                        <a href="#" id="lib-homepage" target="_blank" class="text-link">
+                          공식 홈페이지 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Code Viewer -->
+            <div class="detail-right-column">
+              <div class="card glass-card code-card" id="code-card-intro-target">
+                <div class="card-header">
+                  <h3 class="card-subtitle"><i class="fa-solid fa-code"></i> 구현 소스 코드 (HTML & JS)</h3>
+                  <button id="copy-code-btn" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-copy"></i> 복사하기
+                  </button>
+                </div>
+                <div class="card-body code-body">
+                  <pre class="line-numbers"><code class="language-javascript" id="lib-code-display">// 소스 코드가 이곳에 렌더링됩니다.</code></pre>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="main-footer">
+        <p>&copy; 2026 JS Library Codex Dashboard. Designed for High-Performance UI Showcase.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==================== LIBRARY SCRIPTS ==================== -->
+  
+  <!-- 1. Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- 2. ApexCharts -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <!-- 3. Vis.js (Network) -->
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <!-- 4. Swiper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- 5. SortableJS -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <!-- 6. Flatpickr -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <!-- 7. Choices.js -->
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  <!-- 8. SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- 9. Popper & Tippy.js -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <!-- 10. Quill.js -->
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+  <!-- 11. Grid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/gridjs/dist/gridjs.umd.js"></script>
+  <!-- 12. Split.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/split.js/1.6.0/split.min.js"></script>
+  <!-- 13. Intro.js -->
+  <script src="https://cdn.jsdelivr.net/npm/intro.js@7.2.0/intro.min.js"></script>
+  <!-- 14. AOS -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <!-- 15. Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- 16. Vanilla Tilt -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <!-- 17. Typed.js -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <!-- 18. Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <!-- 19. Anime.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <!-- 20. ScrollReveal -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <!-- 21. Three.js & Vanta Waves (Background) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+  <!-- 22. Cropper.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+  <!-- 23. QRious -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <!-- 24. Viewer.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.js"></script>
+  <!-- 25. Plyr -->
+  <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
+  <!-- 26. Fuse.js -->
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+  <!-- 27. Clipboard.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js"></script>
+  <!-- 28. CountUp.js -->
+  <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+  <!-- 29. Day.js -->
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+  <!-- 30. Prism.js & Line Numbers -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+
+  <!-- ==================== CUSTOM SCRIPTS ==================== -->
+  <script src="demos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
