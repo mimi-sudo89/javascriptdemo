@@ -129,10 +129,41 @@
               </div>
             </div>
             
-            <!-- Quick Tour Button -->
-            <button id="start-tour-btn" class="btn btn-primary welcome-btn">
-              <i class="fa-solid fa-flag"></i> 코덱스 기능 투어 시작하기
-            </button>
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+              <button id="start-tour-btn" class="btn btn-primary welcome-btn">
+                <i class="fa-solid fa-flag"></i> 코덱스 기능 투어 시작하기
+              </button>
+              <button class="btn btn-secondary welcome-btn" onclick="window.location.hash='#summary'">
+                <i class="fa-solid fa-list-check"></i> 전체 요약본 보기
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Summary View (All Libraries Overview) -->
+        <section id="summary-view" class="content-section">
+          <div class="summary-header">
+            <div class="welcome-badge">30 Libraries Catalog</div>
+            <h1 class="summary-title">전체 라이브러리 <span class="gradient-text">한눈에 보기</span></h1>
+            <p class="summary-desc">
+              JS CODEX에 등록된 30가지 모던 자바스크립트 라이브러리의 분류, 라이선스, 주요 쓰임새를 한 화면에 요약 정리했습니다. 카드를 클릭하면 바로 데모 화면으로 이동합니다.
+            </p>
+            
+            <!-- Category Filter Tabs -->
+            <div class="summary-filters">
+              <button class="filter-btn active" data-category="all">전체</button>
+              <button class="filter-btn" data-category="Data Visualization">데이터 시각화</button>
+              <button class="filter-btn" data-category="UI Components">UI 컴포넌트</button>
+              <button class="filter-btn" data-category="Animations">애니메이션</button>
+              <button class="filter-btn" data-category="Multimedia">멀티미디어</button>
+              <button class="filter-btn" data-category="Utilities">유틸리티</button>
+            </div>
+          </div>
+          
+          <!-- Library Summary Cards Grid -->
+          <div class="summary-grid" id="summary-grid-container">
+            <!-- Dynamic summary cards will be injected by app.js -->
           </div>
         </section>
 

@@ -911,6 +911,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initRouter();
   initSearch();
   initTour();
+  initSummaryFilters();
   
   // Custom particle animation on welcome view background (Particles.js)
   initWelcomeBackground();
@@ -962,7 +963,19 @@ function buildNavigation() {
     categories[lib.category].push(lib);
   });
   
-  let navHTML = "";
+  let navHTML = `
+    <div class="nav-category">
+      <h4 class="nav-category-title">개요</h4>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="#summary" data-id="summary">
+            <i class="fa-solid fa-list-check" style="color: var(--text-muted);"></i>
+            <span>전체 요약본 보기</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  `;
   for (const category in categories) {
     navHTML += `
       <div class="nav-category">
@@ -1032,6 +1045,7 @@ function initRouter() {
 function handleRoute(hash) {
   const welcomeView = document.getElementById("welcome-view");
   const libraryView = document.getElementById("library-view");
+  const summaryView = document.getElementById("summary-view");
   
   // Clean up Vanta or any persistent background animations
   if (activeVantaEffect) {
@@ -1048,7 +1062,23 @@ function handleRoute(hash) {
     // Show Welcome page
     welcomeView.classList.add("active");
     libraryView.classList.remove("active");
+    summaryView.classList.remove("active");
     initWelcomeBackground();
+    return;
+  }
+  
+  if (hash === "#summary") {
+    // Show Summary page
+    welcomeView.classList.remove("active");
+    libraryView.classList.remove("active");
+    summaryView.classList.add("active");
+    
+    // Mark sidebar link active
+    const activeLink = document.querySelector(`.nav-link[data-id="summary"]`);
+    if (activeLink) activeLink.classList.add("active");
+    
+    // Render summary data dynamically
+    renderSummaryView();
     return;
   }
   
@@ -1068,6 +1098,7 @@ function handleRoute(hash) {
   // Toggle views
   welcomeView.classList.remove("active");
   libraryView.classList.add("active");
+  summaryView.classList.remove("active");
   
   // Bind Meta Data
   document.getElementById("lib-title").innerText = lib.name;
@@ -1291,4 +1322,53 @@ function initWelcomeBackground() {
       retina_detect: true
     });
   }
+}
+
+// ==================== SUMMARY VIEW LOGIC ====================
+function renderSummaryView(filterCategory = "all") {
+  const container = document.getElementById("summary-grid-container");
+  if (!container) return;
+  
+  const filtered = filterCategory === "all" 
+    ? libraries 
+    : libraries.filter(lib => lib.category === filterCategory);
+    
+  let html = "";
+  filtered.forEach(lib => {
+    let iconClass = "fa-solid fa-cube";
+    if (lib.category === "Data Visualization") iconClass = "fa-solid fa-chart-column";
+    else if (lib.category === "UI Components") iconClass = "fa-solid fa-puzzle-piece";
+    else if (lib.category === "Animations") iconClass = "fa-solid fa-circle-play";
+    else if (lib.category === "Multimedia") iconClass = "fa-solid fa-photo-film";
+    else if (lib.category === "Utilities") iconClass = "fa-solid fa-screwdriver-wrench";
+
+    html += `
+      <div class="summary-card" onclick="window.location.hash='#${lib.id}'">
+        <div class="summary-card-header">
+          <i class="${iconClass} summary-card-icon"></i>
+          <span class="summary-card-category">${lib.category}</span>
+        </div>
+        <h3 class="summary-card-title">${lib.name}</h3>
+        <p class="summary-card-desc">${lib.description}</p>
+        <div class="summary-card-footer">
+          <span class="summary-card-license"><i class="fa-solid fa-scale-balanced"></i> ${lib.license}</span>
+          <span class="summary-card-usecase">${lib.usecase}</span>
+        </div>
+      </div>
+    `;
+  });
+  
+  container.innerHTML = html;
+}
+
+function initSummaryFilters() {
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      const category = e.target.getAttribute("data-category");
+      renderSummaryView(category);
+    });
+  });
 }
